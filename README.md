@@ -8,6 +8,29 @@ The package includes 598 source files (597 supported scalarized MCP instances), 
 
 **Standalone evaluation requires no GAMS installation, GAMS license, PATH executable, or complementarity solver.** GAMS is required only to regenerate independent reference evaluations. The supplied workflows evaluate mappings and derivatives; they do not solve the benchmark problems or measure solver performance.
 
+## Authors
+
+- Morteza Kimiaei
+- Vyacheslav Kungurtsev
+- Claudia Sagastizábal
+- Mikhail Solodov
+
+## Associated manuscript
+
+M. Kimiaei, V. Kungurtsev, C. Sagastizábal,
+and M. Solodov (2026).
+
+**A Portable C++17 Framework for Evaluating
+Scalarized GAMS Mixed Complementarity Problems.**
+
+[arXiv:2612.10059](https://arxiv.org/abs/2612.10059)
+
+## Citation
+
+If you use this software or its benchmark database
+in your research, please cite the associated manuscript.
+See [CITATION.cff](CITATION.cff) for citation metadata.
+
 ## Contents
 
 1. [Requirements](#1-requirements)
