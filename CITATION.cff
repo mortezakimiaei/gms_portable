@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the associated manuscript."
+title: "GMS Portable: MCP and NCP Mapping and Sparse Jacobian Evaluation"
+type: software
+version: "1"
+
+authors:
+  - family-names: "Kimiaei"
+    given-names: "Morteza"
+  - family-names: "Kungurtsev"
+    given-names: "Vyacheslav"
+  - family-names: "Sagastizábal"
+    given-names: "Claudia"
+  - family-names: "Solodov"
+    given-names: "Mikhail"
+
+repository-code: "https://github.com/mortezakimiaei/gms_portable"
+
+preferred-citation:
+  type: article
+  title: "A Portable C++17 Framework for Evaluating Scalarized GAMS Mixed Complementarity Problems"
+  authors:
+    - family-names: "Kimiaei"
+      given-names: "Morteza"
+    - family-names: "Kungurtsev"
+      given-names: "Vyacheslav"
+    - family-names: "Sagastizábal"
+      given-names: "Claudia"
+    - family-names: "Solodov"
+      given-names: "Mikhail"
+  year: 2026
+  month: 12
+  journal: "arXiv preprint arXiv:2612.10059"
+  url: "https://arxiv.org/abs/2612.10059"
