@@ -31,6 +31,12 @@ If you use this software or its benchmark database
 in your research, please cite the associated manuscript.
 See [CITATION.cff](CITATION.cff) for citation metadata.
 
+## License
+
+The original GMS Portable software is licensed under the Apache License, Version 2.0 (Apache-2.0). See the LICENSE file for details.
+
+Third-party benchmark files are subject to their respective copyright and licensing terms.
+
 ## Contents
 
 1. [Requirements](#1-requirements)
