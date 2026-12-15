@@ -1,6 +1,6 @@
 # GMS portable: MCP and NCP mapping and sparse Jacobian evaluation
 
-Release: `gms_portable` v1 (see `VERSION`). MATLAB problem serialization: `gms-standalone-mcp-v1.1`.
+Release: `gms_portable` v1.1 (see `VERSION`). MATLAB problem serialization: `gms-standalone-mcp-v1.1`.
 
 This package accompanies the manuscript **A Portable C++17 Framework for Evaluating Scalarized GAMS Mixed Complementarity Problems**. It provides a standalone C++17 parser, expression evaluator, MCP equation–variable matching, and reverse-mode automatic differentiation for a restricted class of scalarized GAMS files. The same core is accessible through MATLAB MEX, a native shared library, Python, Julia, and a MATLAB/GNU Octave subprocess bridge.
 
@@ -64,7 +64,7 @@ The reported native validation environment is Linux. Install only the dependenci
 - MATLAB and a compatible C++ MEX compiler for the MATLAB MEX interface.
 - GNU Octave or MATLAB for the subprocess bridge and `.m` reporting scripts.
 - Julia 1.x with its standard `SparseArrays` library for the optional Julia interface.
-- NLsolve.jl for the optional Julia MCP solver integration example in Section 9; install it separately as described there. It is not required for mapping or Jacobian evaluation.
+- NLsolve.jl 4.5.1 for the optional Julia MCP solver integration example in Section 9; install it separately as described there. It is not required for mapping or Jacobian evaluation.
 - TeX Live `pdflatex`, with `geometry`, `booktabs`, `longtable`, `array`, `fontenc`, and `lmodern`, for optional PDF reports. CSV and TeX output do not require a PDF build.
 - GNU `timeout` for the optional remaining-case timeout diagnostic.
 - GAMS with CONVERT and `gdxdump` only for independent reference generation or refreshed GDX exports (Section 14).
@@ -384,7 +384,7 @@ The optional driver `run_nlsolve_examples.jl` demonstrates use of NLsolve.jl's M
 Install NLsolve.jl once:
 
 ```bash
-julia -e 'using Pkg; Pkg.add("NLsolve")'
+julia -e 'using Pkg; Pkg.add(PackageSpec(name="NLsolve", version="4.5.1"))'
 ```
 
 After building the native shared library (Section 3), run the three default examples from the package root:
