@@ -6,7 +6,7 @@ This package accompanies the manuscript **A Portable C++17 Framework for Evaluat
 
 The package includes 598 source files (597 supported scalarized MCP instances), the `TE.mat` benchmark database, evaluation and validation scripts, and recorded numerical results. For 333 MCPs with one-sided variable bounds, it provides equivalent same-dimension nonlinear complementarity problem (NCP) mappings and Jacobians.
 
-**Standalone evaluation requires no GAMS installation, GAMS license, PATH executable, or complementarity solver.** GAMS is required only to regenerate independent reference evaluations. The supplied workflows evaluate mappings and derivatives; they do not solve the benchmark problems or measure solver performance.
+**Standalone evaluation requires no GAMS installation, GAMS license, PATH executable, or complementarity solver.** GAMS is required only to regenerate independent reference evaluations. The standard evaluation workflows evaluate mappings and derivatives without invoking a complementarity solver. An optional NLsolve.jl example demonstrates integration with an existing MCP solver on three selected instances; it is illustrative and makes no solver-performance claims.
 
 ## Authors
 
@@ -64,6 +64,7 @@ The reported native validation environment is Linux. Install only the dependenci
 - MATLAB and a compatible C++ MEX compiler for the MATLAB MEX interface.
 - GNU Octave or MATLAB for the subprocess bridge and `.m` reporting scripts.
 - Julia 1.x with its standard `SparseArrays` library for the optional Julia interface.
+- NLsolve.jl for the optional Julia MCP solver integration example in Section 9; install it separately as described there. It is not required for mapping or Jacobian evaluation.
 - TeX Live `pdflatex`, with `geometry`, `booktabs`, `longtable`, `array`, `fontenc`, and `lmodern`, for optional PDF reports. CSV and TeX output do not require a PDF build.
 - GNU `timeout` for the optional remaining-case timeout diagnostic.
 - GAMS with CONVERT and `gdxdump` only for independent reference generation or refreshed GDX exports (Section 14).
@@ -104,6 +105,7 @@ Unless explicitly stated otherwise, run all commands from the extracted `gms_por
 | `gms_ncp_portable.py`, `test_ncp_portable.py` | Python NCP wrapper and regression tests |
 | `run_ncp_reports.py` | Python NCP CSV/TeX/PDF reports and selection audit |
 | `GMSNCPPortable.jl`, `test_ncp_portable.jl` | Julia NCP wrapper and smoke test |
+| `run_nlsolve_examples.jl` | Optional NLsolve.jl MCP solver integration example |
 | `run_derivative_validation.py` | Bound-aware finite differences and optional external-reference import |
 | `RUN_GAMS_ALL_MCP.sh`, `compare_gams_references.py` | Independent GAMS reference generation and numerical comparison |
 
@@ -374,6 +376,41 @@ end
 ```
 
 The final Linux release verification passed the Julia dense/CSR Billups matrix-exporter and NCP regression tests. Julia also participated in the limited cross-language parity checks described in Section 11. The Julia NCP example appears in Section 12.
+
+### Optional NLsolve.jl MCP solver integration
+
+The optional driver `run_nlsolve_examples.jl` demonstrates use of NLsolve.jl's MCP solver with the portable Julia interface. The mapping and sparse Jacobian are evaluated by `GMSPortable.jl` and the native C++ shared library. This example is separate from the standard mapping and derivative evaluation workflows.
+
+Install NLsolve.jl once:
+
+```bash
+julia -e 'using Pkg; Pkg.add("NLsolve")'
+```
+
+After building the native shared library (Section 3), run the three default examples from the package root:
+
+```bash
+julia run_nlsolve_examples.jl
+```
+
+The default instances are:
+
+- `gms_standalone_mex/billups1_example.gms`
+- `MCPLIB/cycle1.gms`
+- `MCPLIB/munson42.gms`
+
+For `billups1_example`, the driver uses an initial point of `1.5` instead of the original GAMS starting level of zero. The other default instances use the starting levels stored in their GAMS files.
+
+The driver uses NLsolve's smooth MCP reformulation and trust-region method, with `ftol = 1e-8` and a maximum of 1,000 iterations. It reports the iteration count, NLsolve convergence flag, and the infinity norm of the natural MCP residual,
+`norm(x - clamp(x - F(x), lb, ub), Inf)`. The separate residual check is satisfied only when the solution and mapping are finite and this residual is no larger than `ftol`. A solver convergence flag alone is therefore not treated as the residual check.
+
+You can pass other scalarized GAMS files relative to the package root; supplying file arguments replaces the three defaults. For example:
+
+```bash
+julia run_nlsolve_examples.jl MCPLIB/cycle1.gms MCPLIB/munson42.gms
+```
+
+The driver is an integration example, not a benchmark of solver performance. Its results depend on the selected instances, starting points, and solver settings.
 
 ## 10. MCP benchmark database and evaluation reports
 
