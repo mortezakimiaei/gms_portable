@@ -1,8 +1,8 @@
-# GMS portable: MCP and NCP mapping and sparse Jacobian evaluation
+# GMS Portable: A Multi-language Environment for Mixed Complementarity Problems
 
 Release: `gms_portable` v1.1 (see `VERSION`). MATLAB problem serialization: `gms-standalone-mcp-v1.1`.
 
-This package accompanies the manuscript **A Portable C++17 Framework for Evaluating Scalarized GAMS Mixed Complementarity Problems**. It provides a standalone C++17 parser, expression evaluator, MCP equation–variable matching, and reverse-mode automatic differentiation for a restricted class of scalarized GAMS files. The same core is accessible through MATLAB MEX, a native shared library, Python, Julia, and a MATLAB/GNU Octave subprocess bridge.
+This package accompanies the manuscript **GMS Portable: A Multi-language Environment for Mixed Complementarity Problems**. It provides a standalone C++17 parser, expression evaluator, MCP equation–variable matching, and reverse-mode automatic differentiation for a restricted class of scalarized GAMS files. The same core is accessible through MATLAB MEX, a native shared library, Python, Julia, and a MATLAB/GNU Octave subprocess bridge.
 
 The package includes 598 source files (597 supported scalarized MCP instances), the `TE.mat` benchmark database, evaluation and validation scripts, and recorded numerical results. For 333 MCPs with one-sided variable bounds, it provides equivalent same-dimension nonlinear complementarity problem (NCP) mappings and Jacobians.
 
@@ -20,8 +20,7 @@ The package includes 598 source files (597 supported scalarized MCP instances), 
 M. Kimiaei, V. Kungurtsev, C. Sagastizábal,
 and M. Solodov (2026).
 
-**A Portable C++17 Framework for Evaluating
-Scalarized GAMS Mixed Complementarity Problems.**
+**GMS Portable: A Multi-language Environment for Mixed Complementarity Problems.**
 
 [arXiv:2612.10059](https://arxiv.org/abs/2612.10059)
 
