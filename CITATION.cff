@@ -19,7 +19,7 @@ repository-code: "https://github.com/mortezakimiaei/gms_portable"
 
 preferred-citation:
   type: article
-  title: "A Portable C++17 Framework for Evaluating Scalarized GAMS Mixed Complementarity Problems"
+  title: "GMS Portable: A Multi-language Environment for Mixed Complementarity Problems"
   authors:
     - family-names: "Kimiaei"
       given-names: "Morteza"
